@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Control de paquetes</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- Barra superior: aparece después de iniciar sesión -->
+  <header id="barra" hidden>
+    <strong>📦 Control de paquetes</strong>
+    <span id="quien"></span>
+    <button id="salir" class="secundario">Salir</button>
+  </header>
+
+  <!-- Menú de la recepcionista -->
+  <nav id="menu" hidden>
+    <button id="irRegistrar">Registrar</button>
+    <button id="irPendientes">Por entregar</button>
+  </nav>
+
+  <!-- Avisos de error o de éxito -->
+  <p id="aviso" role="alert" hidden></p>
+
+  <!-- PANTALLA 1: inicio de sesión -->
+  <main id="acceso" class="pantalla angosta">
+    <div class="marca" aria-hidden="true">📦</div>
+    <h1>Control de paquetes</h1>
+    <form id="formAcceso">
+      <label for="usuario">Usuario</label>
+      <input id="usuario" autocomplete="username" autocapitalize="none" required>
+
+      <label for="clave">Clave</label>
+      <input id="clave" type="password" autocomplete="current-password" required>
+
+      <button>Entrar</button>
+    </form>
+  </main>
+
+  <!-- PANTALLA 2: la recepcionista registra un paquete -->
+  <main id="registro" class="pantalla angosta" hidden>
+    <h1>Registrar paquete</h1>
+    <form id="formPaquete">
+      <label for="empresa">Empresa que entrega</label>
+      <input id="empresa" maxlength="120" required>
+
+      <label for="mensajero">Nombre de quien lo trae</label>
+      <input id="mensajero" maxlength="120" required>
+
+      <label for="identidad">Número de identidad</label>
+      <input id="identidad" inputmode="numeric" maxlength="20" placeholder="0801199012345" required>
+
+      <label for="para">¿Para quién es?</label>
+      <input id="para" maxlength="120" required>
+
+      <!-- En el celular, este campo abre la cámara -->
+      <label for="foto" id="cajaFoto">
+        <span id="textoFoto">📷 Tomar foto del paquete</span>
+        <img id="vistaPrevia" alt="Foto del paquete" hidden>
+      </label>
+      <input id="foto" type="file" accept="image/*" capture="environment">
+
+      <button>Registrar</button>
+    </form>
+  </main>
+
+  <!-- PANTALLA 3: confirmación, con forma de etiqueta de envío -->
+  <main id="listo" class="pantalla angosta" hidden>
+    <div class="etiqueta">
+      <p>Paquete registrado</p>
+      <strong id="codigo"></strong>
+      <p id="detalle"></p>
+      <div class="barras" aria-hidden="true"></div>
+    </div>
+    <button id="otro">Registrar otro paquete</button>
+  </main>
+
+  <!-- PANTALLA 4: el administrador ve todos los paquetes;
+       la recepcionista, los que faltan por entregar en su recepción -->
+  <main id="paquetes" class="pantalla" hidden>
+    <h1 id="tituloLista">Paquetes recibidos</h1>
+    <p id="resumen"></p>
+
+    <div class="filtros">
+      <input id="buscar" type="search" placeholder="Buscar por nombre, empresa o código" aria-label="Buscar">
+      <select id="filtroRecepcion" aria-label="Filtrar por recepción"></select>
+      <select id="filtroEstado" aria-label="Filtrar por estado">
+        <option value="">Todos</option>
+        <option value="Pendiente">Pendientes</option>
+        <option value="Entregado">Entregados</option>
+      </select>
+      <button id="actualizar" class="secundario">Actualizar</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Código</th><th>Fecha</th><th>Empresa</th><th>Lo trajo</th>
+          <th>Identidad</th><th>Para</th><th>Recepción</th><th id="thEstado">Estado</th><th id="thAccion">Foto</th>
+        </tr>
+      </thead>
+      <tbody id="filas"></tbody>
+    </table>
+    <p id="vacio" hidden>No hay paquetes para mostrar.</p>
+  </main>
+
+  <!-- Ventana para ver la foto en grande -->
+  <dialog id="ventanaFoto">
+    <img id="fotoGrande" alt="Foto del paquete">
+    <button id="cerrarFoto">Cerrar</button>
+  </dialog>
+
+  <script src="./script.js"></script>
+</body>
+</html>

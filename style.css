@@ -1,0 +1,175 @@
+/* ---------- COLORES ---------- */
+:root {
+  --verde: #0f5c4f;
+  --verde-oscuro: #0a3f36;
+  --cinta: #f0a92e;
+  --fondo: #edf1ef;
+  --linea: #c5d0cc;
+  --texto: #17312e;
+  --error: #a3261b;
+}
+
+/* ---------- BASE ---------- */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+}
+
+h1 { margin: 0 0 18px; font-size: 26px; }
+
+.pantalla {
+  width: min(1100px, 100% - 32px);
+  margin: 28px auto;
+  padding: 26px;
+  background: white;
+  border-radius: 14px;
+  border-top: 8px solid var(--cinta);   /* la cinta del paquete */
+}
+
+.angosta { max-width: 440px; }
+
+/* ---------- BARRA SUPERIOR ---------- */
+#barra {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px;
+  background: var(--verde-oscuro);
+  color: white;
+}
+
+#quien { margin-left: auto; font-size: 14px; text-align: right; text-transform: capitalize; }
+
+/* ---------- MENÚ DE LA RECEPCIONISTA ---------- */
+#menu { display: flex; justify-content: center; gap: 10px; margin-top: 16px; padding: 0 16px; }
+#menu button { flex: 1; max-width: 215px; background: white; color: var(--verde-oscuro); border: 1px solid var(--verde); }
+#menu button[aria-current="page"] { background: var(--verde); color: white; }
+
+/* ---------- FORMULARIOS ---------- */
+label { display: block; margin: 14px 0 5px; font-weight: 600; }
+
+input, select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #7d8f8a;
+  border-radius: 8px;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  min-height: 46px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--verde);
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover { background: var(--verde-oscuro); }
+button:disabled { opacity: 0.6; cursor: wait; }
+form button, #otro { width: 100%; margin-top: 20px; }
+
+.secundario { background: white; color: var(--verde-oscuro); border: 1px solid var(--verde); }
+.secundario:hover { background: var(--fondo); }
+
+:focus-visible { outline: 3px solid var(--cinta); outline-offset: 2px; }
+
+.marca { font-size: 46px; }
+
+/* ---------- FOTO ---------- */
+#foto {                       /* se oculta el campo y se usa la caja grande */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  opacity: 0;
+}
+
+#cajaFoto {
+  display: grid;
+  place-items: center;
+  min-height: 110px;
+  margin-top: 18px;
+  padding: 10px;
+  border: 2px dashed var(--verde);
+  border-radius: 10px;
+  background: var(--fondo);
+  cursor: pointer;
+}
+
+#cajaFoto:has(+ #foto:focus-visible) { outline: 3px solid var(--cinta); }
+#vistaPrevia { max-width: 100%; max-height: 220px; border-radius: 6px; }
+
+/* ---------- AVISOS ---------- */
+#aviso {
+  width: min(1100px, 100% - 32px);
+  margin: 16px auto 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #fbe6e3;
+  color: var(--error);
+  font-weight: 600;
+}
+
+/* ---------- ETIQUETA DE CONFIRMACIÓN ---------- */
+.etiqueta {
+  padding: 20px;
+  border: 2px solid var(--texto);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.etiqueta p { margin: 4px 0; overflow-wrap: anywhere; }
+#codigo { display: block; font-size: 58px; line-height: 1.15; letter-spacing: 2px; }
+
+.barras {
+  height: 46px;
+  margin-top: 16px;
+  background: repeating-linear-gradient(90deg,
+    var(--texto) 0 3px, white 3px 6px, var(--texto) 6px 7px,
+    white 7px 11px, var(--texto) 11px 16px, white 16px 18px);
+}
+
+/* ---------- LISTA DEL ADMINISTRADOR ---------- */
+.filtros { display: flex; gap: 10px; margin-bottom: 16px; }
+.filtros select { max-width: 215px; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px 8px; border-bottom: 1px solid var(--linea); text-align: left; overflow-wrap: break-word; }
+th { font-size: 14px; }
+th, td:nth-child(1), td:nth-child(5) { white-space: nowrap; }   /* código e identidad en una línea */
+td:nth-child(7) { text-transform: capitalize; }   /* recepción */
+.entregado { color: var(--verde); font-weight: 600; }
+.pendiente { color: #8a5200; font-weight: 600; }
+td button { min-height: 38px; padding: 6px 12px; white-space: nowrap; }
+
+/* ---------- VENTANA DE LA FOTO ---------- */
+dialog { max-width: min(700px, 94vw); padding: 14px; border: 0; border-radius: 12px; text-align: center; }
+dialog::backdrop { background: rgba(10, 30, 26, 0.75); }
+dialog img { display: block; max-width: 100%; max-height: 72vh; margin: 0 auto 12px; }
+
+/* ---------- CELULAR: cada fila se vuelve una ficha ---------- */
+@media (max-width: 760px) {
+  .pantalla { margin: 16px auto; padding: 20px 16px; }
+  #barra strong { font-size: 15px; }
+  .filtros { flex-direction: column; }
+  .filtros select { max-width: none; }
+
+  table, tbody, tr, td { display: block; }
+  thead { display: none; }
+  tr { margin-bottom: 14px; padding: 10px 12px; border: 1px solid var(--linea); border-radius: 10px; }
+  td { display: flex; justify-content: space-between; gap: 16px; padding: 5px 0; border: 0; text-align: right; }
+  td::before { content: attr(data-titulo); font-weight: 600; text-align: left; }
+}
